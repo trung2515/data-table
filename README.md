@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+# React Data Table — Technical Test
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Mục tiêu:** Xây dựng một **table hỗ trợ lazy loading (infinite scroll)** từ dataset công khai.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🔗 Dataset
 
-## React Compiler
+- URL: [https://microsoftedge.github.io/Demos/json-dummy-data/5MB.json](https://microsoftedge.github.io/Demos/json-dummy-data/5MB.json)
+- Dataset ~5MB, JSON array, dùng để hiển thị dữ liệu trong table.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Tính năng
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Hiển thị dữ liệu:**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   - Fetch toàn bộ dataset 5MB rồi hiển thị.
+   - Mặc định hiển thị **100 dòng đầu**.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2. **Infinite scroll (Lazy loading):**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   - Khi scroll xuống cuối table, tự động append thêm +100 dòng.
+   - Tiếp tục load đến hết dataset.
+
+3. **Giao diện (UI) với MUI:**
+
+   - Table MUI với **header sticky**.
+   - **Zebra rows** (màu xen kẽ).
+   - Tooltip cho cột `bio`.
+   - Skeleton placeholder khi dữ liệu đang load (giữ layout cố định, tránh nhảy layout).
+
+4. **State Management với Recoil:**
+
+   - `allRowsState`: Toàn bộ dữ liệu fetch & normalize.
+   - `visibleCountState`: Số dòng đang render.
+   - `pageSizeState`: Kích thước mỗi lần append.
+   - `selectors` để tính `visibleRows` và `hasMore`.
+
+5. **Axios Instance + Interceptors:**
+
+   - Quản lý fetch API, handle lỗi và hiển thị thông báo.
+
+6. **Data Normalization:**
+
+   - `fetchAndNormalize()` thêm các trường: `idx`, `state`, `createdDate`.
+
+7. **Technical:**
+   - React 18 + TypeScript
+   - MUI (Material UI)
+   - Recoil
+   - Axios
+   - IntersectionObserver (sentinel) cho infinite-scroll
+   - Vite
+
+---
+
+---
+
+## 🚀 Quick Start
+
+### 1. Yêu cầu
+
+- Node.js >= 18
+- npm / yarn / pnpm
+
+### 2. Cài đặt dependencies
+
+```bash
+# npm
+npm install
+
+# yarn
+yarn
+
+# pnpm
+pnpm install
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Chạy dự án
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+- Mở trình duyệt tại: http://localhost:3000
