@@ -3,6 +3,7 @@ import { Routes, Route, Link as RouterLink } from "react-router-dom";
 import { AppBar, Toolbar, Typography, Button, Box } from "@mui/material";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
+import ErrorDialog from "./components/ErrorDialog";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
           </Routes>
         </Box>
       </Box>
+        <ErrorDialog />
     </>
   );
 }
