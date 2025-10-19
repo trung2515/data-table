@@ -1,12 +1,13 @@
 import { Box } from '@mui/material';
 import * as React from 'react';
-import { useSetRecoilState } from 'recoil';
+import { useRecoilState } from 'recoil';
 import { fetchAndNormalize } from '../api/fetchData';
 import DataTable from '../components/DataTable';
 import { allRowsState } from '../state/atoms';
+import DataTableSkeleton from '../components/DataTableSkeleton';
 
 export default function HomePage() {
-  const setAllTableData = useSetRecoilState(allRowsState);
+  const [allRowsTableData,setAllTableData] = useRecoilState(allRowsState);
 
   const load = React.useCallback(async () => {
     try {
@@ -22,7 +23,7 @@ export default function HomePage() {
 
   return (
     <Box p={3} >
-       <DataTable />
+      {allRowsTableData.length === 0 ? <DataTableSkeleton /> : <DataTable></DataTable>}
     </Box>
   );
 }
